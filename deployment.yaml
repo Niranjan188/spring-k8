@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-k8s-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: springboot-k8s-app
+  template:
+    metadata:
+      labels:
+        app: springboot-k8s-app
+    spec:
+      containers:
+      - name: springboot-container
+        image: springboot-k8s-app
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
